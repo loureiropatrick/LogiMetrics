@@ -1,6 +1,6 @@
 # Guia de execução no Windows
 
-Este guia prepara o ambiente local do LogiMetrics. O download da base Olist será feito separadamente pelo usuário.
+Este guia prepara o ambiente local do LogiMetrics. O projeto baixa automaticamente os arquivos da base Olist por meio de um script; você não precisa baixar cada CSV manualmente.
 
 ## 1. Pré-requisitos
 
@@ -36,31 +36,26 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Se o PowerShell bloquear a ativação do ambiente, execute apenas nesta janela:
+Se o PowerShell bloquear a ativação do ambiente, execute nesta janela:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-## 4. Baixar e organizar a base Olist
+## 4. Baixar automaticamente a base Olist
 
-Baixe o conjunto **Brazilian E-Commerce Public Dataset by Olist** no Kaggle:
-https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+Com o ambiente virtual ativado, execute:
 
-Extraia o ZIP e copie os CSVs para a pasta `data/raw/` do projeto. Os arquivos esperados são:
+```powershell
+python scripts/download_data.py
+```
 
-- `olist_orders_dataset.csv`
-- `olist_order_items_dataset.csv`
-- `olist_order_payments_dataset.csv`
-- `olist_order_reviews_dataset.csv`
-- `olist_customers_dataset.csv`
-- `olist_sellers_dataset.csv`
-- `olist_products_dataset.csv`
-- `olist_geolocation_dataset.csv`
-- `product_category_name_translation.csv`
+O script baixa e extrai os nove CSVs para `data/raw/`. A origem original é o conjunto da Olist publicado no Kaggle; o script usa um espelho público educacional dos arquivos comprimidos. É necessária conexão com a internet.
 
-Não é necessário renomear os arquivos. **Não publique os CSVs no GitHub**: eles são ignorados pelo `.gitignore`.
+Se o espelho estiver indisponível, baixe a base original em https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce, extraia os arquivos e coloque os nove CSVs diretamente em `data/raw/`.
+
+**Importante:** a base é licenciada em CC BY-NC-SA 4.0. Respeite a atribuição, a restrição de uso não comercial e as condições de compartilhamento pela mesma licença. Os CSVs não são enviados ao GitHub.
 
 ## 5. Executar o dashboard
 
@@ -80,5 +75,5 @@ pytest -q
 
 - **'py' não é reconhecido:** reinstale o Python marcando a opção de adicionar ao PATH.
 - **Não foi possível ativar .venv:** aplique a política de execução temporária indicada na etapa 3.
-- **Arquivo CSV não encontrado:** confira se os arquivos estão diretamente em `data/raw/`, e não em uma subpasta criada ao extrair o ZIP.
+- **Falha no download:** confira a conexão. Se o espelho estiver indisponível, use o link oficial do Kaggle e copie os CSVs para `data/raw/`.
 - **'streamlit' não é reconhecido:** confirme que o ambiente `.venv` está ativado e execute novamente `pip install -r requirements.txt`.
