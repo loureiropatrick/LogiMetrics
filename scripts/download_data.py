@@ -25,8 +25,8 @@ FILES = [
     "product_category_name_translation.csv",
 ]
 MIRRORS = [
-    "https://raw.githubusercontent.com/labzinho/dataset-olist/main/data/",
     "https://raw.githubusercontent.com/infobarbosa/dataset-olist/main/data/",
+    "https://raw.githubusercontent.com/labzinho/dataset-olist/main/data/",
 ]
 
 
