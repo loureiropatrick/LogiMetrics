@@ -1,56 +1,91 @@
 # LogiMetrics — Logistics Intelligence
 
-Dashboard de análise logística desenvolvido em Python e Streamlit com o **Brazilian E-Commerce Public Dataset by Olist**.
+Dashboard de inteligência logística desenvolvido em Python, Pandas, Plotly e Streamlit com o **Brazilian E-Commerce Public Dataset by Olist**.
 
-> Projeto de portfólio e estudo. A base contém dados históricos de pedidos de e-commerce brasileiro, referentes ao período de 2016 a 2018. Não representa necessariamente a operação atual do mercado.
+> Projeto de portfólio e estudo. A base reúne aproximadamente 100 mil pedidos históricos realizados entre 2016 e 2018; portanto, não representa necessariamente a operação atual do comércio eletrônico brasileiro.
 
-## Objetivos
-- Medir desempenho das entregas e pontualidade.
-- Analisar custos de frete por pedido e região.
-- Investigar a relação entre atrasos e avaliações dos clientes.
-- Transformar dados operacionais em indicadores para tomada de decisão.
+## Funcionalidades
+
+### 🚚 Entregas
+- Volume total e pedidos entregues.
+- Percentual de entregas realizadas até a data estimada.
+- Tempo médio entre compra e entrega.
+- Pedidos atrasados.
+- Evolução mensal e distribuição por status.
+
+### 💰 Fretes
+- Valor total de frete.
+- Frete médio por pedido.
+- Participação do frete sobre o valor dos itens.
+- Distribuição dos valores e análise por estado do cliente.
+
+### ⭐ Experiência do cliente
+- Nota média das avaliações.
+- Distribuição das notas.
+- Comparação da avaliação média entre pedidos entregues no prazo e atrasados.
 
 ## Tecnologias
-Python · Pandas · NumPy · Streamlit · Plotly · Pytest
 
-## Estrutura
+Python 3.11+ · Pandas · NumPy · Streamlit · Plotly · Pytest
+
+## Estrutura do projeto
+
 ```text
-logimetrics/
+LogiMetrics/
 ├── app.py
 ├── requirements.txt
 ├── README.md
-├── data/{raw,processed}/
-├── src/{data_loader.py,metrics.py}
-├── pages/{1_Entregas.py,2_Fretes.py,3_Experiencia.py}
-└── tests/test_metrics.py
+├── docs/
+│   └── GUIA_EXECUCAO_WINDOWS.md
+├── scripts/
+│   └── download_data.py
+├── data/
+│   ├── raw/
+│   └── processed/
+├── src/
+│   ├── data_loader.py
+│   ├── data_quality.py
+│   └── metrics.py
+├── pages/
+│   ├── 1_Entregas.py
+│   ├── 2_Fretes.py
+│   └── 3_Experiencia.py
+└── tests/
 ```
 
-## Como executar
-1. Crie e ative um ambiente virtual: `python -m venv .venv`.
-2. Instale dependências: `pip install -r requirements.txt`.
-3. Baixe o dataset no Kaggle e extraia os CSVs para `data/raw/`.
-4. Execute: `streamlit run app.py`.
-5. Teste: `pytest -q`.
+## Instalação e execução
 
-## Dataset e licença
-Fonte: [Brazilian E-Commerce Public Dataset by Olist — Kaggle](https://www.kaggle.com/olistbr/brazilian-ecommerce).
+1. Crie um ambiente virtual: `python -m venv .venv`.
+2. Ative o ambiente virtual.
+3. Instale as dependências: `pip install -r requirements.txt`.
+4. Baixe os dados com o script: `python scripts/download_data.py`.
+5. Inicie o dashboard: `streamlit run app.py`.
+6. Execute os testes: `pytest -q`.
 
-A página do dataset informa licença **CC BY-NC-SA 4.0**. Dê os créditos apropriados, consulte os termos completos e respeite as restrições de uso não comercial e compartilhamento pela mesma licença. Os arquivos de dados não são incluídos neste repositório.
+O passo a passo específico para Windows está em [docs/GUIA_EXECUCAO_WINDOWS.md](docs/GUIA_EXECUCAO_WINDOWS.md).
 
-## Escopo e limitações
-- A base é histórica (2016–2018).
-- Não há identificação confiável de transportadoras individuais para comparação de desempenho por transportadora.
-- Métricas de entrega consideram pedidos entregues e datas válidas.
-- O projeto está em desenvolvimento incremental.
+## Fonte dos dados, atribuição e licença
 
-## Roadmap
-- [x] Estrutura inicial e leitura dos CSVs
-- [x] Primeiros indicadores de entrega
-- [ ] Análise exploratória e qualidade dos dados
-- [ ] Indicadores de frete e geografia
-- [ ] Relação entre prazo e satisfação
-- [ ] Dashboard interativo com filtros e gráficos
-- [ ] Testes ampliados e publicação
+**Fonte original:** Olist, [Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), publicado no Kaggle.
+
+A base original é disponibilizada sob a licença **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**. Este projeto mantém a atribuição à Olist. A cópia comprimida usada pelo script de download é um espelho educacional de arquivos do conjunto original; não possui vínculo com a Olist.
+
+- Atribuição: Olist — Brazilian E-Commerce Public Dataset.
+- Uso não comercial: a licença não autoriza uso comercial sem outra permissão.
+- Compartilhamento pela mesma licença: redistribuições devem respeitar a licença original.
+
+Os arquivos CSV são baixados para a máquina local e não são versionados neste repositório.
+
+## Qualidade e limitações
+
+- O dashboard verifica a presença dos arquivos e colunas essenciais antes das análises.
+- Os dados são históricos (2016–2018), anonimizados e não devem ser tratados como retrato do mercado atual.
+- A pontualidade é calculada comparando a data efetiva de entrega com a data estimada registrada no pedido.
+- O tempo de entrega considera a diferença entre a compra e a entrega ao cliente.
+- A base não permite uma avaliação confiável de transportadoras individuais.
+- A análise por estado usa o estado do cliente, não necessariamente o estado de origem do vendedor.
+- Pedidos sem data de entrega ou sem data estimada não entram no cálculo de pontualidade.
 
 ## Autor
-[loureiropatrick](https://github.com/loureiropatrick)
+
+[ loureiropatrick ](https://github.com/loureiropatrick)
