@@ -1,14 +1,17 @@
 import streamlit as st
 import plotly.express as px
 
-from src.data_loader import load_orders
+from src.dashboard import filtered_orders
 from src.metrics import delivery_kpis, monthly_orders
 
 st.set_page_config(page_title="Entregas | LogiMetrics", page_icon="🚚", layout="wide")
 st.title("🚚 Performance de Entregas")
 st.caption("Indicadores calculados a partir dos pedidos registrados na base Olist.")
 try:
-    orders = load_orders()
+    orders = filtered_orders()
+    if orders.empty:
+        st.info('Nenhum pedido neste recorte. Altere os filtros.')
+        st.stop()
     kpis = delivery_kpis(orders)
     a, b, c, d, e = st.columns(5)
     a.metric("Pedidos", f"{kpis['total_orders']:,}".replace(",", "."))

@@ -4,6 +4,16 @@ Dashboard de inteligência logística desenvolvido em Python, Pandas, Plotly e S
 
 > Projeto de portfólio e estudo. A base reúne aproximadamente 100 mil pedidos históricos realizados entre 2016 e 2018; portanto, não representa necessariamente a operação atual do comércio eletrônico brasileiro.
 
+## Como entender o painel
+
+A página inicial reúne os principais números e explica o que eles significam. Use os filtros de ano e estado do cliente na barra lateral para explorar um grupo de pedidos. Os filtros também se aplicam às páginas de Entregas, Fretes e Experiência.
+
+- **Entregues no prazo** mostra a parcela das entregas recebidas até o dia previsto. Pedidos sem as datas necessárias ficam fora desse cálculo.
+- **Tempo médio de entrega** indica quantos dias se passaram entre a compra e o recebimento.
+- **Frete médio** é o valor médio de frete por pedido com itens registrados.
+- Os gráficos mostram a evolução dos pedidos, seus status, os estados com mais compras e as notas dos clientes.
+
+Os dados são históricos. Use o painel para explorar os padrões da base Olist.
 ## Funcionalidades
 
 ### 🚚 Entregas

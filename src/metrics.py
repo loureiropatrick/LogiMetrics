@@ -60,7 +60,7 @@ def review_summary(orders: pd.DataFrame, reviews: pd.DataFrame) -> dict:
         on="order_id", how="inner",
     )
     merged = merged.loc[merged["order_status"].eq("delivered")].copy()
-    merged["delivery_group"] = merged["delivered_on_time"].map(
+    merged["delivery_group"] = merged["delivered_on_time"].astype(object).map(
         {True: "No prazo", False: "Atrasado"}
     ).fillna("Sem informação")
     by_group = merged.groupby("delivery_group", as_index=False).agg(

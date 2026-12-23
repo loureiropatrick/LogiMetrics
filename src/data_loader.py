@@ -31,7 +31,11 @@ def load_orders(data_dir: Path = RAW_DATA_DIR) -> pd.DataFrame:
     if {"order_purchase_timestamp", "order_delivered_customer_date"}.issubset(orders.columns):
         orders["delivery_days"] = (orders["order_delivered_customer_date"] - orders["order_purchase_timestamp"]).dt.total_seconds() / 86400
     if {"order_delivered_customer_date", "order_estimated_delivery_date"}.issubset(orders.columns):
-        delivered = orders["order_delivered_customer_date"].notna()
-        orders["delivered_on_time"] = pd.NA
-        orders.loc[delivered, "delivered_on_time"] = orders.loc[delivered, "order_delivered_customer_date"] <= orders.loc[delivered, "order_estimated_delivery_date"]
+        delivered = orders["order_delivered_customer_date"].notna() & orders["order_estimated_delivery_date"].notna()
+        orders["delivered_on_time"] = pd.Series(pd.NA, index=orders.index, dtype="boolean")
+        # Olist's estimated delivery date represents a calendar day.
+        orders.loc[delivered, "delivered_on_time"] = (
+            orders.loc[delivered, "order_delivered_customer_date"].dt.normalize()
+            <= orders.loc[delivered, "order_estimated_delivery_date"].dt.normalize()
+        )
     return orders

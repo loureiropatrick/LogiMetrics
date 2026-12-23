@@ -1,14 +1,18 @@
 import streamlit as st
 import plotly.express as px
 
-from src.data_loader import load_orders, load_dataset
+from src.dashboard import filtered_orders, related_dataset
 from src.metrics import review_summary
 
 st.set_page_config(page_title="Experiência | LogiMetrics", page_icon="⭐", layout="wide")
 st.title("⭐ Experiência do Cliente")
 st.caption("Avaliações relacionadas à pontualidade das entregas.")
 try:
-    result = review_summary(load_orders(), load_dataset("reviews"))
+    orders = filtered_orders()
+    if orders.empty:
+        st.info('Nenhum pedido neste recorte. Altere os filtros.')
+        st.stop()
+    result = review_summary(orders, related_dataset("reviews", orders))
     a, b = st.columns(2)
     a.metric("Nota média", f"{result['average_score']:.2f} / 5")
     b.metric("Avaliações analisadas", f"{result['reviews']:,}".replace(",", "."))

@@ -17,6 +17,7 @@ REQUIRED_COLUMNS = {
     "order_items": {"order_id", "order_item_id", "product_id", "seller_id", "price", "freight_value"},
     "payments": {"order_id", "payment_type", "payment_value"},
     "reviews": {"review_id", "order_id", "review_score"},
+    "customers": {"customer_id", "customer_state"},
 }
 
 
